@@ -79,25 +79,25 @@ const UsersPage = () => {
   const getRoleBadgeColor = (role: Role) => {
     switch (role) {
       case Role.ADMIN:
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-purple-500/20 text-purple-300';
       case Role.MANAGER:
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-500/20 text-blue-300';
       case Role.MEMBER:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/[0.06] text-slate-100';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/[0.06] text-slate-100';
     }
   };
 
   if (currentUser?.role !== Role.ADMIN) {
     return (
       <div className="px-4 sm:px-0">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+        <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-6 text-center">
           <svg className="mx-auto h-12 w-12 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
-          <h3 className="mt-2 text-lg font-medium text-red-900">Access Denied</h3>
-          <p className="mt-1 text-sm text-red-700">Only administrators can manage users.</p>
+          <h3 className="mt-2 text-lg font-medium text-red-300">Access Denied</h3>
+          <p className="mt-1 text-sm text-red-300">Only administrators can manage users.</p>
         </div>
       </div>
     );
@@ -123,59 +123,59 @@ const UsersPage = () => {
       ))}
 
       <div className="mb-6 animate-slideDown">
-        <h1 className="text-3xl font-bold text-gray-900">User Management</h1>
-        <p className="mt-2 text-sm text-gray-700">
+        <h1 className="glow-text text-3xl font-bold">User Management</h1>
+        <p className="mt-2 text-sm text-slate-200">
           Manage users and their roles in your organization
         </p>
       </div>
 
-      <div className="bg-white shadow overflow-hidden sm:rounded-lg animate-slideUp">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <div className="bg-white/[0.04] shadow overflow-hidden sm:rounded-lg animate-slideUp border border-white/10 backdrop-blur-xl">
+        <table className="min-w-full divide-y divide-white/10">
+          <thead className="bg-white/[0.03]">
             <tr>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                 User
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                 Email
               </th>
-              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                 Role
               </th>
-              <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-white/[0.04] divide-y divide-white/10 border border-white/10 backdrop-blur-xl">
             {users.map((user) => (
-              <tr key={user.id} className="hover:bg-gray-50 transition-colors duration-200">
+              <tr key={user.id} className="hover:bg-white/[0.03] transition-colors duration-200">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center">
                     <div className="flex-shrink-0 h-10 w-10">
-                      <div className="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                        <span className="text-indigo-600 font-medium text-sm">
+                      <div className="h-10 w-10 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                        <span className="text-indigo-400 font-medium text-sm">
                           {user.name.charAt(0).toUpperCase()}
                         </span>
                       </div>
                     </div>
                     <div className="ml-4">
-                      <div className="text-sm font-medium text-gray-900">{user.name}</div>
+                      <div className="text-sm font-medium text-slate-50">{user.name}</div>
                       {user.id === currentUser?.id && (
-                        <div className="text-xs text-gray-500">(You)</div>
+                        <div className="text-xs text-slate-400">(You)</div>
                       )}
                     </div>
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-900">{user.email}</div>
+                  <div className="text-sm text-slate-50">{user.email}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   {editingUserId === user.id ? (
                     <select
                       value={selectedRole}
                       onChange={(e) => setSelectedRole(e.target.value as Role)}
-                      className="text-sm border-2 border-gray-300 rounded-lg py-1.5 px-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 hover:border-indigo-400 bg-white cursor-pointer shadow-sm"
+                      className="text-sm border-2 border-white/15 rounded-lg py-1.5 px-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 hover:border-indigo-400 bg-white/[0.04] cursor-pointer shadow-sm"
                     >
                       {Object.values(Role).map((role) => (
                         <option key={role} value={role}>
@@ -200,7 +200,7 @@ const UsersPage = () => {
                       </button>
                       <button
                         onClick={() => setEditingUserId(null)}
-                        className="px-4 py-1.5 text-gray-700 bg-white border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 rounded-lg transition-all duration-200 font-medium"
+                        className="px-4 py-1.5 text-slate-200 bg-white/[0.04] border-2 border-white/15 hover:border-gray-400 hover:bg-white/[0.03] rounded-lg transition-all duration-200 font-medium"
                       >
                         Cancel
                       </button>
@@ -209,14 +209,14 @@ const UsersPage = () => {
                     <div className="flex justify-end space-x-3">
                       <button
                         onClick={() => handleRoleChange(user.id, user.role)}
-                        className="px-4 py-1.5 text-indigo-600 hover:text-white hover:bg-indigo-600 rounded-lg border border-indigo-600 transition-all duration-200 transform hover:scale-105 font-medium"
+                        className="px-4 py-1.5 text-indigo-400 hover:text-white hover:bg-indigo-600 rounded-lg border border-indigo-600 transition-all duration-200 transform hover:scale-105 font-medium"
                       >
                         Change Role
                       </button>
                       {user.id !== currentUser?.id && (
                         <button
                           onClick={() => handleDeleteUser(user.id)}
-                          className="px-4 py-1.5 text-red-600 hover:text-white hover:bg-red-600 rounded-lg border border-red-600 transition-all duration-200 transform hover:scale-105 font-medium"
+                          className="px-4 py-1.5 text-red-400 hover:text-white hover:bg-red-600 rounded-lg border border-red-600 transition-all duration-200 transform hover:scale-105 font-medium"
                         >
                           Delete
                         </button>

@@ -30,28 +30,28 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500/10 to-blue-500/10 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 animate-slideUp">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-50">
             Create your account
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
+          <p className="mt-2 text-center text-sm text-slate-300">
             Or{' '}
-            <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-200">
+            <Link to="/login" className="font-medium text-indigo-400 hover:text-indigo-500 transition-colors duration-200">
               sign in to existing account
             </Link>
           </p>
         </div>
-        <form className="mt-8 space-y-6 bg-white p-8 rounded-lg shadow-lg" onSubmit={handleSubmit}>
+        <form className="mt-8 space-y-6 bg-white/[0.04] p-8 rounded-lg shadow-lg border border-white/10 backdrop-blur-xl" onSubmit={handleSubmit}>
           {error && (
-            <div className="rounded-md bg-red-50 p-4 animate-slideDown">
-              <p className="text-sm text-red-800">{error}</p>
+            <div className="rounded-md bg-red-500/10 p-4 animate-slideDown">
+              <p className="text-sm text-red-300">{error}</p>
             </div>
           )}
           <div className="rounded-md shadow-sm space-y-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="name" className="block text-sm font-medium text-slate-200 mb-1">
                 Full Name
               </label>
               <input
@@ -61,12 +61,12 @@ const RegisterPage = () => {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
+                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-white/15 placeholder-slate-500 text-slate-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
                 placeholder="John Doe"
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="email" className="block text-sm font-medium text-slate-200 mb-1">
                 Email address
               </label>
               <input
@@ -76,12 +76,12 @@ const RegisterPage = () => {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
+                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-white/15 placeholder-slate-500 text-slate-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
                 placeholder="you@example.com"
               />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-200 mb-1">
                 Password
               </label>
               <input
@@ -91,12 +91,12 @@ const RegisterPage = () => {
                 required
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
+                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-white/15 placeholder-slate-500 text-slate-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
                 placeholder="Min 8 chars, 1 uppercase, 1 number"
               />
             </div>
             <div>
-              <label htmlFor="organizationName" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="organizationName" className="block text-sm font-medium text-slate-200 mb-1">
                 Organization Name (Optional)
               </label>
               <input
@@ -105,7 +105,7 @@ const RegisterPage = () => {
                 type="text"
                 value={formData.organizationName}
                 onChange={(e) => setFormData({ ...formData, organizationName: e.target.value })}
-                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
+                className="mt-1 appearance-none relative block w-full px-4 py-2.5 border-2 border-white/15 placeholder-slate-500 text-slate-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-all duration-200 hover:border-gray-400"
                 placeholder="Acme Corp"
               />
             </div>

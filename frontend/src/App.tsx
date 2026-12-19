@@ -13,10 +13,10 @@ const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-indigo-50 to-blue-100">
+      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-indigo-500/10 to-blue-500/10">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-          <p className="mt-4 text-gray-600 animate-pulse">Loading...</p>
+          <p className="mt-4 text-slate-300 animate-pulse">Loading...</p>
         </div>
       </div>
     );

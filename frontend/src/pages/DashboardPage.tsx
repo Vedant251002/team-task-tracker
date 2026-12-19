@@ -46,17 +46,17 @@ const DashboardPage = () => {
   const getStatusColor = (status: TaskStatus) => {
     switch (status) {
       case TaskStatus.TODO:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/[0.06] text-slate-100';
       case TaskStatus.IN_PROGRESS:
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-500/20 text-blue-300';
       case TaskStatus.IN_REVIEW:
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-500/20 text-yellow-300';
       case TaskStatus.DONE:
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-500/20 text-green-300';
       case TaskStatus.BLOCKED:
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-500/20 text-red-300';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/[0.06] text-slate-100';
     }
   };
 
@@ -71,14 +71,14 @@ const DashboardPage = () => {
   return (
     <div className="px-4 sm:px-0">
       <div className="mb-8 animate-slideDown">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="mt-2 text-sm text-gray-700">
+        <h1 className="glow-text text-3xl font-bold">Dashboard</h1>
+        <p className="mt-2 text-sm text-slate-200">
           Welcome back, {user?.name}!
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-8">
-        <div className="bg-white overflow-hidden shadow rounded-lg card-hover animate-slideUp" style={{ animationDelay: '0.1s' }}>
+        <div className="bg-white/[0.04] overflow-hidden shadow rounded-lg card-hover animate-slideUp border border-white/10 backdrop-blur-xl" style={{ animationDelay: '0.1s' }}>
           <div className="p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
@@ -90,15 +90,15 @@ const DashboardPage = () => {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Total Tasks</dt>
-                  <dd className="text-3xl font-semibold text-gray-900">{stats.total}</dd>
+                  <dt className="text-sm font-medium text-slate-400 truncate">Total Tasks</dt>
+                  <dd className="text-3xl font-semibold text-slate-50">{stats.total}</dd>
                 </dl>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white overflow-hidden shadow rounded-lg card-hover animate-slideUp" style={{ animationDelay: '0.2s' }}>
+        <div className="bg-white/[0.04] overflow-hidden shadow rounded-lg card-hover animate-slideUp border border-white/10 backdrop-blur-xl" style={{ animationDelay: '0.2s' }}>
           <div className="p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
@@ -110,15 +110,15 @@ const DashboardPage = () => {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">In Progress</dt>
-                  <dd className="text-3xl font-semibold text-gray-900">{stats.inProgress}</dd>
+                  <dt className="text-sm font-medium text-slate-400 truncate">In Progress</dt>
+                  <dd className="text-3xl font-semibold text-slate-50">{stats.inProgress}</dd>
                 </dl>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white overflow-hidden shadow rounded-lg card-hover animate-slideUp" style={{ animationDelay: '0.3s' }}>
+        <div className="bg-white/[0.04] overflow-hidden shadow rounded-lg card-hover animate-slideUp border border-white/10 backdrop-blur-xl" style={{ animationDelay: '0.3s' }}>
           <div className="p-5">
             <div className="flex items-center">
               <div className="flex-shrink-0">
@@ -130,8 +130,8 @@ const DashboardPage = () => {
               </div>
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-sm font-medium text-gray-500 truncate">Completed</dt>
-                  <dd className="text-3xl font-semibold text-gray-900">{stats.done}</dd>
+                  <dt className="text-sm font-medium text-slate-400 truncate">Completed</dt>
+                  <dd className="text-3xl font-semibold text-slate-50">{stats.done}</dd>
                 </dl>
               </div>
             </div>
@@ -139,26 +139,26 @@ const DashboardPage = () => {
         </div>
       </div>
 
-      <div className="bg-white shadow overflow-hidden sm:rounded-md animate-slideUp">
+      <div className="bg-white/[0.04] shadow overflow-hidden sm:rounded-md animate-slideUp border border-white/10 backdrop-blur-xl">
         <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
-          <h2 className="text-lg font-medium text-gray-900">Recent Tasks</h2>
+          <h2 className="text-lg font-medium text-slate-50">Recent Tasks</h2>
           <Link
             to="/tasks"
-            className="text-sm font-medium text-indigo-600 hover:text-indigo-500 transition-all duration-200 transform hover:scale-105"
+            className="text-sm font-medium text-indigo-400 hover:text-indigo-500 transition-all duration-200 transform hover:scale-105"
           >
             View all
           </Link>
         </div>
-        <ul className="divide-y divide-gray-200">
+        <ul className="divide-y divide-white/10">
           {tasks.slice(0, 5).map((task) => (
-            <li key={task.id} className="transition-all duration-200 hover:bg-gray-50">
+            <li key={task.id} className="transition-all duration-200 hover:bg-white/[0.03]">
               <div className="px-4 py-4 sm:px-6">
                 <div className="flex items-center justify-between">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-indigo-600 truncate">
+                    <p className="text-sm font-medium text-indigo-400 truncate">
                       {task.title}
                     </p>
-                    <p className="mt-1 text-sm text-gray-500 truncate">
+                    <p className="mt-1 text-sm text-slate-400 truncate">
                       {task.description || 'No description'}
                     </p>
                   </div>
@@ -166,7 +166,7 @@ const DashboardPage = () => {
                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(task.status)} transition-all duration-200`}>
                       {task.status.replace('_', ' ')}
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-slate-400">
                       {task.priority}
                     </span>
                   </div>

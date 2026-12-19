@@ -26,23 +26,23 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500/10 to-blue-500/10 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 animate-slideUp">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-50">
             Sign in to your account
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
+          <p className="mt-2 text-center text-sm text-slate-300">
             Or{' '}
-            <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-200">
+            <Link to="/register" className="font-medium text-indigo-400 hover:text-indigo-500 transition-colors duration-200">
               create a new account
             </Link>
           </p>
         </div>
-        <form className="mt-8 space-y-6 bg-white p-8 rounded-lg shadow-lg" onSubmit={handleSubmit}>
+        <form className="mt-8 space-y-6 bg-white/[0.04] p-8 rounded-lg shadow-lg border border-white/10 backdrop-blur-xl" onSubmit={handleSubmit}>
           {error && (
-            <div className="rounded-md bg-red-50 p-4 animate-slideDown">
-              <p className="text-sm text-red-800">{error}</p>
+            <div className="rounded-md bg-red-500/10 p-4 animate-slideDown">
+              <p className="text-sm text-red-300">{error}</p>
             </div>
           )}
           <div className="rounded-md shadow-sm -space-y-px">
@@ -57,7 +57,7 @@ const LoginPage = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-4 py-3 border-2 border-gray-300 placeholder-gray-400 text-gray-900 rounded-t-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all duration-200 hover:border-gray-400"
+                className="appearance-none rounded-none relative block w-full px-4 py-3 border-2 border-white/15 placeholder-slate-500 text-slate-50 rounded-t-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all duration-200 hover:border-gray-400"
                 placeholder="Email address"
               />
             </div>
@@ -72,7 +72,7 @@ const LoginPage = () => {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="appearance-none rounded-none relative block w-full px-4 py-3 border-2 border-gray-300 placeholder-gray-400 text-gray-900 rounded-b-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all duration-200 hover:border-gray-400"
+                className="appearance-none rounded-none relative block w-full px-4 py-3 border-2 border-white/15 placeholder-slate-500 text-slate-50 rounded-b-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-all duration-200 hover:border-gray-400"
                 placeholder="Password"
               />
             </div>
@@ -103,7 +103,7 @@ const LoginPage = () => {
             </button>
           </div>
 
-          <div className="text-sm text-center text-gray-600 bg-gray-50 p-4 rounded-md">
+          <div className="text-sm text-center text-slate-300 bg-white/[0.03] p-4 rounded-md">
             <p className="font-semibold mb-2">Test Accounts:</p>
             <p>Admin: admin@example.com / Admin123!</p>
             <p>Manager: manager@example.com / Manager123!</p>
