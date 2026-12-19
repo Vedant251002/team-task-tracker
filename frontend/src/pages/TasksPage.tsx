@@ -246,7 +246,16 @@ const TasksPage = () => {
                           <span>Assigned to: {task.assignee.name}</span>
                         )}
                         {task.dueDate && (
-                          <span>Due: {format(new Date(task.dueDate), 'MMM dd, yyyy')}</span>
+                          <span
+                            className={
+                              task.status !== 'DONE' && new Date(task.dueDate) < new Date()
+                                ? 'font-medium text-red-600'
+                                : undefined
+                            }
+                          >
+                            Due: {format(new Date(task.dueDate), 'MMM dd, yyyy')}
+                            {task.status !== 'DONE' && new Date(task.dueDate) < new Date() && ' (overdue)'}
+                          </span>
                         )}
                       </div>
                     </div>

@@ -79,7 +79,7 @@ const Toast = ({ message, type, onClose, duration = 3000 }: ToastProps) => {
   };
 
   return (
-    <div className="fixed top-4 right-4 z-50 animate-slideInRight">
+    <div className="fixed top-20 right-4 z-50 w-80 animate-slideInRight">
       <div className={`max-w-sm w-full shadow-lg rounded-lg pointer-events-auto border-l-4 ${getToastStyles()}`}>
         <div className="p-4">
           <div className="flex items-start">
