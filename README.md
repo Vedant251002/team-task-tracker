@@ -1,4 +1,37 @@
-# 🚀 Team Task Tracker API
+# Team Task Tracker
+
+**One place for a team to see who is doing what, what is late, and how fast work gets done.**
+
+![Dashboard](docs/screenshots/02-dashboard.png)
+
+## In plain English
+
+When a team runs its work through WhatsApp groups and spreadsheets, tasks get forgotten and nobody can tell what is late until a client complains.
+
+This app gives a business a simple shared task board:
+
+- **Managers create tasks** with a priority and a due date, and assign them to people.
+- **Everyone updates their own work** as it moves from To do, to In progress, to In review, to Done. Tasks cannot jump stages, so nothing is marked done without review.
+- **Late work stands out.** Overdue tasks are shown in red, and the analytics page lists who has overdue work.
+- **Owners see the numbers.** The analytics page shows the average time a task takes to finish.
+- **Each person sees what they should.** Admins manage people and roles, managers run the work, members update their own tasks.
+
+**Who it is for:** agencies, small companies and project teams of 5 to 50 people that want a clear, private task board without paying per-user fees for a large tool.
+
+## See it in action
+
+A manager adds a new task, then marks a reviewed task as done:
+
+![Create a task and move it to done](docs/screenshots/demo.gif)
+
+| All tasks, with overdue work in red | Team analytics |
+|---|---|
+| ![Tasks](docs/screenshots/03-tasks.png) | ![Analytics](docs/screenshots/04-analytics.png) |
+
+---
+
+## For developers
+
 
 A full-stack REST API for team-based task management with role-based access control (RBAC), JWT authentication, Redis caching, and containerized deployment.
 
@@ -78,7 +111,7 @@ A full-stack REST API for team-based task management with role-based access cont
 
 ### Prerequisites
 - Docker & Docker Compose installed
-- Ports 3000, 5000, 5432, 6379 available
+- Ports 3000, 5000, 5437 and 6379 available
 
 ### One-Command Setup
 
@@ -91,7 +124,7 @@ That's it! The application will:
 2. Start Redis cache
 3. Build and start the backend API
 4. Run database migrations
-5. Seed initial data (admin user)
+5. Seed demo data (a sample team and tasks) the first time it starts
 6. Build and start the frontend
 
 ### Access the Application
@@ -101,12 +134,15 @@ That's it! The application will:
 - **API Documentation**: http://localhost:5000/api-docs
 - **Health Check**: http://localhost:5000/health
 
-### Default Admin Credentials
+### Demo Accounts
 
-```
-Email: admin@example.com
-Password: Admin123!
-```
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | Admin123! |
+| Manager | manager@example.com | Manager123! |
+| Member | member@example.com | Member123! |
+
+The demo data is a small studio team with 5 people and 16 tasks in every stage, including some overdue work. The seed only runs once, so restarting the containers keeps your changes.
 
 ### Manual Setup (Development)
 
@@ -460,5 +496,6 @@ SDE II Take-Home Assignment
 ---
 
 **Note:** This project was built as a take-home assignment to demonstrate full-stack development skills, clean architecture, and production-ready practices.
-#   t e a m - t a s k - t r a c k e r  
+#   t e a m - t a s k - t r a c k e r 
+ 
  

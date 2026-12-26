@@ -15,7 +15,7 @@ const LoadingSpinner = ({ size = 'md', text }: LoadingSpinnerProps) => {
       <div
         className={`${sizeClasses[size]} animate-spin rounded-full border-b-2 border-indigo-600`}
       ></div>
-      {text && <p className="mt-4 text-gray-600 animate-pulse">{text}</p>}
+      {text && <p className="mt-4 text-slate-300 animate-pulse">{text}</p>}
     </div>
   );
 };

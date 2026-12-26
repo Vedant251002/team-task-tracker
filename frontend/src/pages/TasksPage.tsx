@@ -91,30 +91,30 @@ const TasksPage = () => {
   const getStatusColor = (status: TaskStatus) => {
     switch (status) {
       case TaskStatus.TODO:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/[0.06] text-slate-100';
       case TaskStatus.IN_PROGRESS:
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-500/20 text-blue-300';
       case TaskStatus.IN_REVIEW:
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-500/20 text-yellow-300';
       case TaskStatus.DONE:
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-500/20 text-green-300';
       case TaskStatus.BLOCKED:
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-500/20 text-red-300';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/[0.06] text-slate-100';
     }
   };
 
   const getPriorityColor = (priority: Priority) => {
     switch (priority) {
       case Priority.HIGH:
-        return 'text-red-600';
+        return 'text-red-400';
       case Priority.MEDIUM:
-        return 'text-yellow-600';
+        return 'text-yellow-400';
       case Priority.LOW:
-        return 'text-green-600';
+        return 'text-green-400';
       default:
-        return 'text-gray-600';
+        return 'text-slate-300';
     }
   };
 
@@ -148,8 +148,8 @@ const TasksPage = () => {
 
       <div className="sm:flex sm:items-center sm:justify-between mb-6 animate-slideDown">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Tasks</h1>
-          <p className="mt-2 text-sm text-gray-700">
+          <h1 className="glow-text text-3xl font-bold">Tasks</h1>
+          <p className="mt-2 text-sm text-slate-200">
             Manage and track your team's tasks
           </p>
         </div>
@@ -166,10 +166,10 @@ const TasksPage = () => {
         </div>
       </div>
 
-      <div className="bg-white shadow-lg rounded-lg mb-6 p-5 animate-slideDown card-hover border border-gray-100">
+      <div className="bg-white/[0.04] shadow-lg rounded-lg mb-6 p-5 animate-slideDown card-hover border border-white/5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-200 mb-2">
               <span className="flex items-center">
                 <svg className="w-4 h-4 mr-1.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -180,7 +180,7 @@ const TasksPage = () => {
             <select
               value={filters.status}
               onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-              className="block w-full pl-4 pr-10 py-2.5 text-base border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg transition-all duration-200 hover:border-indigo-300 bg-white cursor-pointer shadow-sm"
+              className="block w-full pl-4 pr-10 py-2.5 text-base border-2 border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg transition-all duration-200 hover:border-indigo-500/30 bg-white/[0.04] cursor-pointer shadow-sm"
             >
               <option value="">All Statuses</option>
               {Object.values(TaskStatus).map((status) => (
@@ -191,7 +191,7 @@ const TasksPage = () => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-200 mb-2">
               <span className="flex items-center">
                 <svg className="w-4 h-4 mr-1.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
@@ -202,7 +202,7 @@ const TasksPage = () => {
             <select
               value={filters.priority}
               onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
-              className="block w-full pl-4 pr-10 py-2.5 text-base border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg transition-all duration-200 hover:border-indigo-300 bg-white cursor-pointer shadow-sm"
+              className="block w-full pl-4 pr-10 py-2.5 text-base border-2 border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg transition-all duration-200 hover:border-indigo-500/30 bg-white/[0.04] cursor-pointer shadow-sm"
             >
               <option value="">All Priorities</option>
               {Object.values(Priority).map((priority) => (
@@ -215,20 +215,20 @@ const TasksPage = () => {
         </div>
       </div>
 
-      <div className="bg-white shadow overflow-hidden sm:rounded-md animate-slideUp">
-        <ul className="divide-y divide-gray-200">
+      <div className="bg-white/[0.04] shadow overflow-hidden sm:rounded-md animate-slideUp border border-white/10 backdrop-blur-xl">
+        <ul className="divide-y divide-white/10">
           {tasks.length === 0 ? (
-            <li className="px-6 py-12 text-center text-gray-500">
+            <li className="px-6 py-12 text-center text-slate-400">
               No tasks found. Create your first task!
             </li>
           ) : (
             tasks.map((task) => (
-              <li key={task.id} className="transition-all duration-200 hover:bg-gray-50">
+              <li key={task.id} className="transition-all duration-200 hover:bg-white/[0.03]">
                 <div className="px-4 py-4 sm:px-6">
                   <div className="flex items-center justify-between">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center space-x-3">
-                        <p className="text-sm font-medium text-indigo-600 truncate">
+                        <p className="text-sm font-medium text-indigo-400 truncate">
                           {task.title}
                         </p>
                         <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(task.status)} transition-all duration-200`}>
@@ -238,15 +238,24 @@ const TasksPage = () => {
                           {task.priority}
                         </span>
                       </div>
-                      <div className="mt-2 flex items-center text-sm text-gray-500">
+                      <div className="mt-2 flex items-center text-sm text-slate-400">
                         <p className="truncate">{task.description || 'No description'}</p>
                       </div>
-                      <div className="mt-2 flex items-center text-xs text-gray-500 space-x-4">
+                      <div className="mt-2 flex items-center text-xs text-slate-400 space-x-4">
                         {task.assignee && (
                           <span>Assigned to: {task.assignee.name}</span>
                         )}
                         {task.dueDate && (
-                          <span>Due: {format(new Date(task.dueDate), 'MMM dd, yyyy')}</span>
+                          <span
+                            className={
+                              task.status !== 'DONE' && new Date(task.dueDate) < new Date()
+                                ? 'font-medium text-red-400'
+                                : undefined
+                            }
+                          >
+                            Due: {format(new Date(task.dueDate), 'MMM dd, yyyy')}
+                            {task.status !== 'DONE' && new Date(task.dueDate) < new Date() && ' (overdue)'}
+                          </span>
                         )}
                       </div>
                     </div>
@@ -256,7 +265,7 @@ const TasksPage = () => {
                           <select
                             value={task.status}
                             onChange={(e) => handleStatusChange(task.id, e.target.value as TaskStatus)}
-                            className="text-xs border-2 border-gray-300 rounded-lg py-1.5 px-2 transition-all duration-200 hover:border-indigo-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 bg-white cursor-pointer shadow-sm"
+                            className="text-xs border-2 border-white/15 rounded-lg py-1.5 px-2 transition-all duration-200 hover:border-indigo-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 bg-white/[0.04] cursor-pointer shadow-sm"
                           >
                             {Object.values(TaskStatus).map((status) => (
                               <option key={status} value={status}>
@@ -266,7 +275,7 @@ const TasksPage = () => {
                           </select>
                           <button
                             onClick={() => handleEditTask(task)}
-                            className="px-3 py-1.5 text-indigo-600 hover:text-white hover:bg-indigo-600 text-sm font-medium transition-all duration-200 transform hover:scale-110 rounded-lg border border-indigo-600"
+                            className="px-3 py-1.5 text-indigo-400 hover:text-white hover:bg-indigo-600 text-sm font-medium transition-all duration-200 transform hover:scale-110 rounded-lg border border-indigo-600"
                           >
                             Edit
                           </button>
@@ -275,7 +284,7 @@ const TasksPage = () => {
                       {canDeleteTask() && (
                         <button
                           onClick={() => handleDeleteTask(task.id)}
-                          className="px-3 py-1.5 text-red-600 hover:text-white hover:bg-red-600 text-sm font-medium transition-all duration-200 transform hover:scale-110 rounded-lg border border-red-600"
+                          className="px-3 py-1.5 text-red-400 hover:text-white hover:bg-red-600 text-sm font-medium transition-all duration-200 transform hover:scale-110 rounded-lg border border-red-600"
                         >
                           Delete
                         </button>

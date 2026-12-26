@@ -20,13 +20,13 @@ const Layout = () => {
   const canManageUsers = user?.role === Role.ADMIN;
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <nav className="bg-white shadow-sm sticky top-0 z-40 animate-slideDown">
+    <div className="min-h-screen bg-white/[0.06]">
+      <nav className="bg-white/[0.04] shadow-sm sticky top-0 z-40 animate-slideDown border border-white/10 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex">
               <div className="flex-shrink-0 flex items-center">
-                <h1 className="text-xl font-bold text-indigo-600 transition-all duration-200 hover:scale-105">
+                <h1 className="glow-text text-xl font-bold text-indigo-400 transition-all duration-200 hover:scale-105">
                   Task Tracker
                 </h1>
               </div>
@@ -35,8 +35,8 @@ const Layout = () => {
                   to="/"
                   className={`${
                     isActive('/')
-                      ? 'border-indigo-500 text-gray-900'
-                      : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                      ? 'border-indigo-500 text-slate-50'
+                      : 'border-transparent text-slate-400 hover:border-white/15 hover:text-slate-200'
                   } inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-all duration-200`}
                 >
                   Dashboard
@@ -45,8 +45,8 @@ const Layout = () => {
                   to="/tasks"
                   className={`${
                     isActive('/tasks')
-                      ? 'border-indigo-500 text-gray-900'
-                      : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                      ? 'border-indigo-500 text-slate-50'
+                      : 'border-transparent text-slate-400 hover:border-white/15 hover:text-slate-200'
                   } inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-all duration-200`}
                 >
                   Tasks
@@ -56,8 +56,8 @@ const Layout = () => {
                     to="/analytics"
                     className={`${
                       isActive('/analytics')
-                        ? 'border-indigo-500 text-gray-900'
-                        : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                        ? 'border-indigo-500 text-slate-50'
+                        : 'border-transparent text-slate-400 hover:border-white/15 hover:text-slate-200'
                     } inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-all duration-200`}
                   >
                     Analytics
@@ -68,8 +68,8 @@ const Layout = () => {
                     to="/users"
                     className={`${
                       isActive('/users')
-                        ? 'border-indigo-500 text-gray-900'
-                        : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
+                        ? 'border-indigo-500 text-slate-50'
+                        : 'border-transparent text-slate-400 hover:border-white/15 hover:text-slate-200'
                     } inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-all duration-200`}
                   >
                     Users
@@ -78,12 +78,12 @@ const Layout = () => {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-700">
-                {user?.name} <span className="text-indigo-600 font-medium">({user?.role})</span>
+              <span className="text-sm text-slate-200">
+                {user?.name} <span className="text-indigo-400 font-medium">({user?.role})</span>
               </span>
               <button
                 onClick={handleLogout}
-                className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-all duration-200 transform hover:scale-105"
+                className="bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-[0_0_20px_-6px] shadow-indigo-500/70 px-4 py-2 rounded-md text-sm font-medium hover:brightness-110 transition-all duration-200 transform hover:scale-105"
               >
                 Logout
               </button>

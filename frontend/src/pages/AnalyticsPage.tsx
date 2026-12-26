@@ -52,12 +52,12 @@ const AnalyticsPage = () => {
   if (user?.role === Role.MEMBER) {
     return (
       <div className="px-4 sm:px-0">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+        <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-6 text-center">
           <svg className="mx-auto h-12 w-12 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
-          <h3 className="mt-2 text-lg font-medium text-red-900">Access Denied</h3>
-          <p className="mt-1 text-sm text-red-700">Only administrators and managers can view analytics.</p>
+          <h3 className="mt-2 text-lg font-medium text-red-300">Access Denied</h3>
+          <p className="mt-1 text-sm text-red-300">Only administrators and managers can view analytics.</p>
         </div>
       </div>
     );
@@ -83,14 +83,14 @@ const AnalyticsPage = () => {
       ))}
 
       <div className="mb-6 animate-slideDown">
-        <h1 className="text-3xl font-bold text-gray-900">Analytics</h1>
-        <p className="mt-2 text-sm text-gray-700">
+        <h1 className="glow-text text-3xl font-bold">Analytics</h1>
+        <p className="mt-2 text-sm text-slate-200">
           Track team performance and task completion metrics
         </p>
       </div>
 
       {/* Completion Time Card */}
-      <div className="bg-white shadow rounded-lg p-6 mb-6 animate-slideUp">
+      <div className="bg-white/[0.04] shadow rounded-lg p-6 mb-6 animate-slideUp border border-white/10 backdrop-blur-xl">
         <div className="flex items-center">
           <div className="flex-shrink-0">
             <div className="rounded-md bg-green-500 p-3">
@@ -101,16 +101,16 @@ const AnalyticsPage = () => {
           </div>
           <div className="ml-5 w-0 flex-1">
             <dl>
-              <dt className="text-sm font-medium text-gray-500 truncate">
+              <dt className="text-sm font-medium text-slate-400 truncate">
                 Average Task Completion Time
               </dt>
               <dd className="flex items-baseline">
-                <div className="text-4xl font-semibold text-gray-900">
+                <div className="text-4xl font-semibold text-slate-50">
                   {completionTime?.averageCompletionDays.toFixed(1) || 0}
                 </div>
-                <div className="ml-2 text-sm text-gray-500">days</div>
+                <div className="ml-2 text-sm text-slate-400">days</div>
               </dd>
-              <dd className="mt-1 text-sm text-gray-500">
+              <dd className="mt-1 text-sm text-slate-400">
                 Based on {completionTime?.totalCompletedTasks || 0} completed tasks
               </dd>
             </dl>
@@ -119,12 +119,12 @@ const AnalyticsPage = () => {
       </div>
 
       {/* Overdue Tasks Table */}
-      <div className="bg-white shadow overflow-hidden sm:rounded-lg animate-slideUp" style={{ animationDelay: '0.1s' }}>
-        <div className="px-4 py-5 sm:px-6 border-b border-gray-200">
-          <h3 className="text-lg leading-6 font-medium text-gray-900">
+      <div className="bg-white/[0.04] shadow overflow-hidden sm:rounded-lg animate-slideUp border border-white/10 backdrop-blur-xl" style={{ animationDelay: '0.1s' }}>
+        <div className="px-4 py-5 sm:px-6 border-b border-white/10">
+          <h3 className="text-lg leading-6 font-medium text-slate-50">
             Overdue Tasks by User
           </h3>
-          <p className="mt-1 max-w-2xl text-sm text-gray-500">
+          <p className="mt-1 max-w-2xl text-sm text-slate-400">
             Users with tasks past their due date
           </p>
         </div>
@@ -134,46 +134,46 @@ const AnalyticsPage = () => {
             <svg className="mx-auto h-12 w-12 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <h3 className="mt-2 text-sm font-medium text-gray-900">No Overdue Tasks</h3>
-            <p className="mt-1 text-sm text-gray-500">Great job! All tasks are on track.</p>
+            <h3 className="mt-2 text-sm font-medium text-slate-50">No Overdue Tasks</h3>
+            <p className="mt-1 text-sm text-slate-400">Great job! All tasks are on track.</p>
           </div>
         ) : (
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-white/10">
+            <thead className="bg-white/[0.03]">
               <tr>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                   User
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                   Email
                 </th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                   Overdue Tasks
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white/[0.04] divide-y divide-white/10 border border-white/10 backdrop-blur-xl">
               {overdueTasks.map((item) => (
-                <tr key={item.userId} className="hover:bg-gray-50 transition-colors duration-200">
+                <tr key={item.userId} className="hover:bg-white/[0.03] transition-colors duration-200">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
                       <div className="flex-shrink-0 h-10 w-10">
-                        <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center">
-                          <span className="text-red-600 font-medium text-sm">
+                        <div className="h-10 w-10 rounded-full bg-red-500/20 flex items-center justify-center">
+                          <span className="text-red-400 font-medium text-sm">
                             {item.userName.charAt(0).toUpperCase()}
                           </span>
                         </div>
                       </div>
                       <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">{item.userName}</div>
+                        <div className="text-sm font-medium text-slate-50">{item.userName}</div>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">{item.userEmail}</div>
+                    <div className="text-sm text-slate-50">{item.userEmail}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                    <span className="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full bg-red-500/20 text-red-300">
                       {item.overdueCount} {item.overdueCount === 1 ? 'task' : 'tasks'}
                     </span>
                   </td>

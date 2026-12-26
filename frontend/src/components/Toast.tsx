@@ -21,15 +21,15 @@ const Toast = ({ message, type, onClose, duration = 3000 }: ToastProps) => {
   const getToastStyles = () => {
     switch (type) {
       case 'success':
-        return 'bg-green-50 border-green-500 text-green-800';
+        return 'bg-green-500/10 border-green-500 text-green-300';
       case 'error':
-        return 'bg-red-50 border-red-500 text-red-800';
+        return 'bg-red-500/10 border-red-500 text-red-300';
       case 'warning':
-        return 'bg-yellow-50 border-yellow-500 text-yellow-800';
+        return 'bg-yellow-500/10 border-yellow-500 text-yellow-300';
       case 'info':
-        return 'bg-blue-50 border-blue-500 text-blue-800';
+        return 'bg-blue-500/10 border-blue-500 text-blue-300';
       default:
-        return 'bg-gray-50 border-gray-500 text-gray-800';
+        return 'bg-white/[0.03] border-gray-500 text-slate-100';
     }
   };
 
@@ -79,7 +79,7 @@ const Toast = ({ message, type, onClose, duration = 3000 }: ToastProps) => {
   };
 
   return (
-    <div className="fixed top-4 right-4 z-50 animate-slideInRight">
+    <div className="fixed top-20 right-4 z-50 w-80 animate-slideInRight">
       <div className={`max-w-sm w-full shadow-lg rounded-lg pointer-events-auto border-l-4 ${getToastStyles()}`}>
         <div className="p-4">
           <div className="flex items-start">
@@ -90,7 +90,7 @@ const Toast = ({ message, type, onClose, duration = 3000 }: ToastProps) => {
             <div className="ml-4 flex-shrink-0 flex">
               <button
                 onClick={onClose}
-                className="inline-flex text-gray-400 hover:text-gray-500 focus:outline-none transition-colors duration-200"
+                className="inline-flex text-slate-500 hover:text-slate-400 focus:outline-none transition-colors duration-200"
               >
                 <span className="sr-only">Close</span>
                 <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
